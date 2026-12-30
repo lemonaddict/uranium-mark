@@ -1,5 +1,5 @@
-<a
-    {{ $attributes->merge(['class' => 'underline text-sm decoration-neutral-400 underline-offset-2 duration-300 ease-out hover:decoration-neutral-700 text-neutral-900 dark:text-neutral-200 dark:hover:decoration-neutral-100']) }}
+﻿<a
+    {{ $attributes->merge(['class' => 'text-sm text-lime-400/90 underline decoration-lime-400/30 underline-offset-4 transition-colors duration-200 hover:text-lime-300 hover:decoration-lime-400/70']) }}
     wire:navigate
 >
     {{ $slot }}

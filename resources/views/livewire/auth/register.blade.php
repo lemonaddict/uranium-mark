@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
@@ -21,11 +21,12 @@ new #[Layout('components.layouts.auth')] class extends Component {
     {
         $validated = $this->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'string', 'confirmed', Rules\Password::defaults()],
         ]);
 
         $validated['password'] = Hash::make($validated['password']);
+        $validated['role'] = 'staff';
 
         event(new Registered(($user = User::create($validated))));
 
@@ -36,59 +37,66 @@ new #[Layout('components.layouts.auth')] class extends Component {
 }; ?>
 
 <div class="flex flex-col gap-6">
-    <x-auth-header title="Create an account" description="Enter your details below to create your account" />
+    <x-auth-header title="Buat akun baru" description="Daftarkan akun untuk mengakses RadSafe Logbook" />
 
     <!-- Session Status -->
     <x-auth-session-status class="text-center" :status="session('status')" />
 
-    <form wire:submit="register" class="flex flex-col gap-6">
-        <!-- Name -->
-        <div class="grid gap-2">
-            <flux:input wire:model="name" id="name" label="{{ __('Name') }}" type="text" name="name" required autofocus autocomplete="name" placeholder="Full name" />
-        </div>
+    <form wire:submit="register" class="flex flex-col gap-5">
+        <flux:input
+            wire:model="name"
+            id="name"
+            label="Nama lengkap"
+            type="text"
+            name="name"
+            required
+            autofocus
+            autocomplete="name"
+            placeholder="Nama lengkap"
+        />
 
-        <!-- Email Address -->
-        <div class="grid gap-2">
-            <flux:input wire:model="email" id="email" label="{{ __('Email address') }}" type="email" name="email" required autocomplete="email" placeholder="email@example.com" />
-        </div>
+        <flux:input
+            wire:model="email"
+            id="email"
+            label="Email"
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder="nama@contoh.com"
+        />
 
-        <!-- Password -->
-        <div class="grid gap-2">
-            <flux:input
-                wire:model="password"
-                id="password"
-                label="{{ __('Password') }}"
-                type="password"
-                name="password"
-                required
-                autocomplete="new-password"
-                placeholder="Password"
-            />
-        </div>
+        <flux:input
+            wire:model="password"
+            id="password"
+            label="Kata sandi"
+            type="password"
+            name="password"
+            required
+            autocomplete="new-password"
+            placeholder="Buat kata sandi"
+            viewable
+        />
 
-        <!-- Confirm Password -->
-        <div class="grid gap-2">
-            <flux:input
-                wire:model="password_confirmation"
-                id="password_confirmation"
-                label="{{ __('Confirm password') }}"
-                type="password"
-                name="password_confirmation"
-                required
-                autocomplete="new-password"
-                placeholder="Confirm password"
-            />
-        </div>
+        <flux:input
+            wire:model="password_confirmation"
+            id="password_confirmation"
+            label="Konfirmasi kata sandi"
+            type="password"
+            name="password_confirmation"
+            required
+            autocomplete="new-password"
+            placeholder="Ulangi kata sandi"
+            viewable
+        />
 
-        <div class="flex items-center justify-end">
-            <flux:button type="submit" variant="primary" class="w-full">
-                {{ __('Create account') }}
-            </flux:button>
-        </div>
+        <flux:button type="submit" variant="primary" class="w-full !bg-lime-400 !text-zinc-950 hover:!bg-lime-300 !border-lime-400">
+            Buat akun
+        </flux:button>
     </form>
 
-    <div class="space-x-1 text-center text-sm text-zinc-600 dark:text-zinc-400">
-        Already have an account?
-        <x-text-link href="{{ route('login') }}">Log in</x-text-link>
+    <div class="space-x-1 text-center text-sm text-zinc-400">
+        <span>Sudah punya akun?</span>
+        <x-text-link href="{{ route('login') }}">Masuk</x-text-link>
     </div>
 </div>

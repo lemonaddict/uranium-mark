@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
@@ -37,7 +37,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
 }; ?>
 
 <div class="flex flex-col gap-6">
-    <x-auth-header title="Buat akun baru" description="Daftarkan akun untuk mengakses RadSafe Logbook" />
+    <x-auth-header title="Buat akun baru" description="Daftarkan akun untuk mengakses Uranium Mark" />
 
     <!-- Session Status -->
     <x-auth-session-status class="text-center" :status="session('status')" />

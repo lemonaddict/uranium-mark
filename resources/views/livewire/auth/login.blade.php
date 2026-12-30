@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Support\Facades\Auth;

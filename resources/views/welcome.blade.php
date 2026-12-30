@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ config('app.name', 'RadSafe Logbook') }}</title>
+        <title>{{ config('app.name', 'Uranium Mark') }}</title>
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
         @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -32,7 +32,7 @@
                         </svg>
                     </span>
                     <div class="leading-tight">
-                        <p class="text-sm font-semibold tracking-wide text-white">RadSafe Logbook</p>
+                        <p class="text-sm font-semibold tracking-wide text-white">Uranium Mark</p>
                         <p class="text-[11px] tracking-[0.2em] text-lime-400/80 uppercase">Radiation Safety</p>
                     </div>
                 </a>
@@ -70,7 +70,7 @@
                     </h1>
 
                     <p class="mt-5 max-w-xl text-base leading-relaxed text-zinc-400">
-                        RadSafe Logbook membantu <span class="text-zinc-200">Petugas Proteksi Radiasi (PPR)</span> menggantikan pencatatan manual di Excel.
+                        Uranium Mark membantu <span class="text-zinc-200">Petugas Proteksi Radiasi (PPR)</span> menggantikan pencatatan manual di Excel.
                         Catat dosis, pantau akumulasi tahunan, dan deteksi dini saat dosis staff mendekati batas.
                     </p>
 
@@ -199,7 +199,7 @@
 
             <footer class="relative mx-auto w-full max-w-6xl px-6 pb-8">
                 <div class="flex flex-col items-center justify-between gap-3 border-t border-zinc-800/80 pt-6 text-xs text-zinc-500 sm:flex-row">
-                    <p>© {{ now()->year }} RadSafe Logbook. Sistem pencatatan dosis radiasi.</p>
+                    <p>© {{ now()->year }} Uranium Mark. Sistem pencatatan dosis radiasi.</p>
                     <p class="text-zinc-600">Dibuat untuk mendukung keselamatan kerja radiasi.</p>
                 </div>
             </footer>

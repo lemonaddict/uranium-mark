@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
     <head>
         @include('partials.head')
@@ -27,7 +27,7 @@
                         </svg>
                     </span>
                     <div class="text-center leading-tight">
-                        <p class="text-base font-semibold tracking-wide text-white">RadSafe Logbook</p>
+                        <p class="text-base font-semibold tracking-wide text-white">Uranium Mark</p>
                         <p class="mt-0.5 text-[11px] tracking-[0.2em] text-lime-400/80 uppercase">Radiation Safety</p>
                     </div>
                 </a>
@@ -39,7 +39,7 @@
                 </div>
 
                 <p class="text-center text-xs text-zinc-500">
-                    &copy; {{ now()->year }} RadSafe Logbook
+                    &copy; {{ now()->year }} Uranium Mark
                 </p>
             </div>
         </div>
